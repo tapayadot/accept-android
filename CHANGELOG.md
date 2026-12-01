@@ -7,11 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-11-30
+
+Artifacts: `accept` 1.22.0, `accept-installer` 1.22.0, `accept-nfc` 1.22.0, `accept-nfc-sunmi`
+1.22.0, `accept-ecr` 1.22.0 (new), `accept-bom` 1.22.0 (new).
+
 ### Added
+- `com.tapaya:accept-bom`. Import it once with `implementation(platform("com.tapaya:accept-bom:<version>"))`
+  and declare `accept`, `accept-installer`, `accept-nfc`, `accept-nfc-sunmi` and `accept-ecr`
+  without versions. Every artifact also depends on the BOM of its release, so mixing artifacts from
+  different releases resolves them all to the newest one instead of failing at runtime.
+- **accept-ecr:** new optional artifact, `com.tapaya:accept-ecr`, for Cloud Accept: a POS starts
+  card payments on the device. The plugin holds the connection; the SDK makes no Cloud Accept
+  call of its own. `Accept.ecr.pair(code)` pairs the device through a code from the Tapaya Platform
+  or the integrator API, `unpair()` ends it, `status` is a `StateFlow` of `NotSupported`,
+  `Unpaired`, `Connecting` or `Connected(ready, deviceName)`, and `setAcceptingRequests(false)`
+  makes the device unavailable while the app is busy. `startPosMode()` opens the plugin's
+  ready-made POS mode for hosts that do not draw their own. While the app is visible the SDK keeps
+  the plugin bound so it may open a POS payment over the app, with the `payments.setOptions()`
+  defaults, and picks that back up on every process start with no host code. `Accept.clear()`
+  ends it. `startPosMode(display)` can put POS mode on the customer panel of a dual-screen device,
+  and POS payments follow the `payments.setOptions(display = …)` display. Needs a plugin with
+  Cloud Accept support.
 
 ### Changed
-
-### Fixed
+- Each artifact now has its own version, bumped only when that artifact changes. The release
+  number (this changelog's headings, the GitHub release) is the BOM's version; the release notes
+  list every artifact's version in it.
+- `AcceptSdk.version`, and the SDK version in remote diagnostics, report the `com.tapaya:accept`
+  artifact's own version, which can differ from the release number.
+- SDK HTTP requests now send `User-Agent: TapayaAcceptSDK-Android/<accept version> (Android
+  <release>; API <level>; <manufacturer> <model>)` instead of the HTTP client's generic default.
 
 ## [1.21.1] - 2026-11-12
 
