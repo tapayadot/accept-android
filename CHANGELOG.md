@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.22.1] - 2026-12-21
+
+Artifacts: `accept` 1.22.1, `accept-bom` 1.22.1. Other modules stay at 1.22.0.
+
+### Fixed
+- Payments failed with `LocationTimeout` on terminals without a live location fix. The last stored
+  fix is now used straight away, whatever its age.
+
 ## [1.22.0] - 2026-11-30
 
 Artifacts: `accept` 1.22.0, `accept-installer` 1.22.0, `accept-nfc` 1.22.0, `accept-nfc-sunmi`
