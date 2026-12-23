@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-23
+
+Artifacts: `accept` 1.23.0, `accept-bom` 1.23.0. Other modules stay at 1.22.0.
+
+### Added
+- `Accept.payments.preauth`: preauthorization — hold an amount on the customer's card and charge
+  the final amount later. `authorize()` places the hold with a card tap; `capture()` (full or
+  partial, with an optional tip that must fit inside the hold), `decrement()` and `release()` change
+  it without the card; `status()` and `list()` read it; `isAvailable()` reports whether it can run.
+  `capture()` and `decrement()` take an optional `idempotencyKey` for safe retries. New types
+  `PreauthEvent`, `PreauthResult`, `PreauthState` and `PreauthStatus`, and new errors
+  `PreauthNotSupported`, `InvalidPreauthState`, `AmountExceedsAuthorized`, `PreauthExpired`,
+  `PreauthOperationDeclined`, `IdempotencyKeyReused` and `PreauthOperationPending` (the processor
+  has not confirmed a capture or decrement yet; retry with the key it carries). Runs only on SUNMI
+  terminals, with a terminal plugin that supports preauthorization, for merchants that have it
+  enabled; everywhere else calls fail with `PreauthNotSupported`.
+- `PaymentState.AUTHORIZED`: `Accept.payments.status()` of a preauthorization whose hold is open.
+  Add a branch for it if you `when` over `PaymentState` exhaustively.
+
 ## [1.22.1] - 2026-12-21
 
 Artifacts: `accept` 1.22.1, `accept-bom` 1.22.1. Other modules stay at 1.22.0.

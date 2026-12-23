@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>AcceptPreauth</title>
+    <link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer="defer"></script>
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../../index.html" tabindex="1">
+                    Accept SDK
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+1.23.0        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":accept/release">Tapaya Accept SDK</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":accept/release"
+                                       data-filter=":accept/release"/>
+                                <span class="checkbox--icon"></span>
+                                Tapaya Accept SDK
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Accept SDK
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="Accept SDK::com.tapaya.accept/AcceptPreauth///PointingToDeclaration//-1466511717">
+  <div class="breadcrumbs"><a href="../../../index.html">Accept SDK</a><span class="delimiter">/</span><a href="../index.html">com.tapaya.accept</a><span class="delimiter">/</span><span class="current">AcceptPreauth</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Accept</span><wbr></wbr><span><span>Preauth</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":accept/release"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">AcceptPreauth</a></div><p class="paragraph">Preauthorization surface: hold an amount on the customer's card now and charge the final amount later — hotel stays, car or equipment rental, bar tabs, deposits, EV charging.</p><p class="paragraph">Lifecycle:</p><ol><li><p class="paragraph"><a href="authorize.html">authorize</a> — the customer taps their card; the issuer reserves the amount. Nothing is charged.</p></li><li><p class="paragraph">Optionally <a href="decrement.html">decrement</a> the hold while it is open.</p></li><li><p class="paragraph"><a href="capture.html">capture</a> the final amount (full or partial, with an optional tip) — the hold becomes a sale and     any remainder is released. Or release the whole hold without charging.</p></li></ol><p class="paragraph">Only <a href="authorize.html">authorize</a> needs the card; every other operation runs on the backend, so it can be done from any SUNMI terminal logged in to the same merchant. Release holds you will not capture promptly — an open hold blocks the customer's funds until it expires (at most a few days), and card schemes charge merchants for holds that are neither captured nor released.</p><p class="paragraph">Available only on SUNMI terminals, with a terminal plugin that supports preauthorization, for merchants that have it enabled; everywhere else calls fail with <a href="../-preauth-not-supported/index.html">PreauthNotSupported</a>. Check with <a href="is-available.html">isAvailable</a> before offering it.</p><p class="paragraph">A preauthorization and the payment it becomes share one payment token: once captured, refund it with <a href="../-accept-payments/refund.html">AcceptPayments.refund</a> and read it with <a href="../-accept-payments/status.html">AcceptPayments.status</a>.</p><p class="paragraph">Requires the SDK to be in the <a href="../-sdk-state/-authenticated/index.html">SdkState.Authenticated</a> state.</p><p class="paragraph">Example:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">Accept.payments.preauth.authorize(amount = 20_000, currency = &quot;EUR&quot;)<br>    .collect { event -&gt;<br>        when (event) {<br>            is PreauthEvent.Result -&gt; // Hold placed, declined, canceled or failed<br>            is PreauthEvent.CreationFailed -&gt; // Failed to launch<br>            else -&gt; // Handle progress events<br>        }<br>    }<br><br>// At checkout:<br>Accept.payments.preauth.capture(paymentToken, amount = 17_450, tip = 1_000)</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">Obtain an instance via <a href="../-accept-payments/preauth.html">AcceptPayments.preauth</a>.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-1900502790%2FFunctions%2F-1466511717" anchor-label="authorize" id="-1900502790%2FFunctions%2F-1466511717" data-filterable-set=":accept/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":accept/release" data-filterable-set=":accept/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="authorize.html"><span><span>authorize</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1900502790%2FFunctions%2F-1466511717"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":accept/release"><div class="symbol monospace"><span class="token keyword">fun </span><a href="authorize.html"><span class="token function">authorize</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">amount<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token punctuation">, </span></span><span class="parameter ">currency<span class="token operator">: </span><span data-unresolved-link="kotlin/String///PointingToDeclaration/">String</span><span class="token punctuation">, </span></span><span class="parameter ">paymentToken<span class="token operator">: </span><span data-unresolved-link="kotlin/String///PointingToDeclaration/">String</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">receiptConfig<span class="token operator">: </span><a href="../../com.tapaya.accept.domain.data/-payment-receipt-config/index.html">PaymentReceiptConfig</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">nfcPosition<span class="token operator">: </span><a href="../../com.tapaya.accept.domain.data/-nfc-position-config/index.html">NfcPositionConfig</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">metadata<span class="token operator">: </span><span data-unresolved-link="kotlin.collections/Map///PointingToDeclaration/">Map</span><span class="token operator">&lt;</span><span data-unresolved-link="kotlin/String///PointingToDeclaration/">String</span><span class="token punctuation">, </span><span data-unresolved-link="kotlin/String///PointingToDeclaration/">String</span><span class="token operator">&gt;</span><span class="token operator"> = </span>emptyMap()<span class="token punctuation">, </span></span><span class="parameter ">transactionTimeout<span class="token operator">: </span><span data-unresolved-link="kotlin.time/Duration///PointingToDeclaration/">Duration</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">customerFacingFlip<span class="token operator">: </span><a href="../../com.tapaya.accept.domain.data/-customer-facing-flip-config/index.html">CustomerFacingFlipConfig</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">display<span class="token operator">: </span><a href="../../com.tapaya.accept.domain.data/-payment-display/index.html">PaymentDisplay</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/Flow///PointingToDeclaration/">Flow</span><span class="token operator">&lt;</span><a href="../../com.tapaya.accept.domain.data/-preauth-event/index.html">PreauthEvent</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Launches the plugin to authorize <a href="authorize.html">amount</a> (in the currency's minor unit) in <a href="authorize.html">currency</a> on the customer's card, placing a hold without charging it. Collect the returned <span data-unresolved-link="kotlinx.coroutines.flow/Flow///PointingToDeclaration/">Flow</span> to observe <a href="../../com.tapaya.accept.domain.data/-preauth-event/-creating/index.html">PreauthEvent.Creating</a>, <a href="../../com.tapaya.accept.domain.data/-preauth-event/-created/index.html">PreauthEvent.Created</a> (the payment token is available as soon as this fires, before the plugin is launched), <a href="../../com.tapaya.accept.domain.data/-preauth-event/-launched/index.html">PreauthEvent.Launched</a>, and the terminal <a href="../../com.tapaya.accept.domain.data/-preauth-event/-result/index.html">PreauthEvent.Result</a> or <a href="../../com.tapaya.accept.domain.data/-preauth-event/-creation-failed/index.html">PreauthEvent.CreationFailed</a> event. A successful hold is reported as <a href="../../com.tapaya.accept.domain.data/-preauth-result/-authorized/index.html">PreauthResult.Authorized</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1705876631%2FFunctions%2F-1466511717" anchor-label="capture" id="-1705876631%2FFunctions%2F-1466511717" data-filterable-set=":accept/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":accept/release" data-filterable-set=":accept/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="capture.html"><span><span>capture</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1705876631%2FFunctions%2F-1466511717"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":accept/release"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="capture.html"><span class="token function">capture</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">paymentToken<span class="token operator">: </span><span data-unresolved-link="kotlin/String///PointingToDeclaration/">String</span><span class="token punctuation">, </span></span><span class="parameter ">amount<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">tip<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">idempotencyKey<span class="token operator">: </span><span data-unresolved-link="kotlin/String///PointingToDeclaration/">String</span><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../com.tapaya.accept.domain.data/-preauth-status/index.html">PreauthStatus</a></div><div class="brief "><p class="paragraph">Charges the held preauthorization identified by <a href="capture.html">paymentToken</a> and returns its resulting <a href="../../com.tapaya.accept.domain.data/-preauth-status/index.html">PreauthStatus</a>. Any part of the hold not captured is released. Does not need the card.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1997116158%2FFunctions%2F-1466511717" anchor-label="decrement" id="-1997116158%2FFunctions%2F-1466511717" data-filterable-set=":accept/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":accept/release" data-filterable-set=":accept/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="decrement.html"><span><span>decrement</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1997116158%2FFunctions%2F-1466511717"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":accept/release"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="decrement.html"><span class="token function">decrement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">paymentToken<span class="token operator">: </span><span data-unresolved-link="kotlin/String///PointingToDeclaration/">String</span><span class="token punctuation">, </span></span><span class="parameter ">amount<span class="token operator">: </span><span data-unresolved-link="kotlin/Long///PointingToDeclaration/">Long</span><span class="token punctuation">, </span></span><span class="parameter ">idempotencyKey<span class="token operator">: </span><span data-unresolved-link="kotlin/String///PointingToDeclaration/">String</span><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../com.tapaya.accept.domain.data/-preauth-status/index.html">PreauthStatus</a></div><div class="brief "><p class="paragraph">Lowers the hold of the preauthorization identified by <a href="decrement.html">paymentToken</a> by <a href="decrement.html">amount</a>, releasing that part of the customer's funds before capture, and returns its resulting <a href="../../com.tapaya.accept.domain.data/-preauth-status/index.html">PreauthStatus</a>. Does not need the card.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-837119530%2FFunctions%2F-1466511717" anchor-label="isAvailable" id="-837119530%2FFunctions%2F-1466511717" data-filterable-set=":accept/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":accept/release" data-filterable-set=":accept/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-available.html"><span>is</span><wbr></wbr><span><span>Available</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-837119530%2FFunctions%2F-1466511717"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":accept/release"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="is-available.html"><span class="token function">isAvailable</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="kotlin/Boolean///PointingToDeclaration/">Boolean</span></div><div class="brief "><p class="paragraph">Whether preauthorization can run here: the SDK is authenticated, the terminal plugin is the SUNMI one and supports preauthorization, and the merchant has it enabled. Never throws; any failure to find out (no network, for one) reports <code class="lang-kotlin">false</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-274127705%2FFunctions%2F-1466511717" anchor-label="list" id="-274127705%2FFunctions%2F-1466511717" data-filterable-set=":accept/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":accept/release" data-filterable-set=":accept/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="list.html"><span><span>list</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-274127705%2FFunctions%2F-1466511717"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":accept/release"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="list.html"><span class="token function">list</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">state<span class="token operator">: </span><a href="../../com.tapaya.accept.domain.data/-preauth-state/index.html">PreauthState</a><span class="token operator">?</span><span class="token operator"> = </span>PreauthState.AUTHORIZED<span class="token punctuation">, </span></span><span class="parameter ">page<span class="token operator">: </span><span data-unresolved-link="kotlin/Int///PointingToDeclaration/">Int</span><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter ">pageSize<span class="token operator">: </span><span data-unresolved-link="kotlin/Int///PointingToDeclaration/">Int</span><span class="token operator"> = </span><span class="token constant">20</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="kotlin.collections/List///PointingToDeclaration/">List</span><span class="token operator">&lt;</span><a href="../../com.tapaya.accept.domain.data/-preauth-status/index.html">PreauthStatus</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Lists the merchant's preauthorizations, newest first — by default the open holds still waiting to be captured or released. Includes preauthorizations made on other devices of the merchant.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="830411830%2FFunctions%2F-1466511717" anchor-label="release" id="830411830%2FFunctions%2F-1466511717" data-filterable-set=":accept/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":accept/release" data-filterable-set=":accept/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="release.html"><span><span>release</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="830411830%2FFunctions%2F-1466511717"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":accept/release"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="release.html"><span class="token function">release</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">paymentToken<span class="token operator">: </span><span data-unresolved-link="kotlin/String///PointingToDeclaration/">String</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../com.tapaya.accept.domain.data/-preauth-status/index.html">PreauthStatus</a></div><div class="brief "><p class="paragraph">Releases the whole hold of the preauthorization identified by <a href="release.html">paymentToken</a> without charging the customer, and returns its resulting <a href="../../com.tapaya.accept.domain.data/-preauth-status/index.html">PreauthStatus</a>, normally <a href="../../com.tapaya.accept.domain.data/-preauth-state/-r-e-l-e-a-s-e-d/index.html">PreauthState.RELEASED</a>. Does not need the card.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1030934319%2FFunctions%2F-1466511717" anchor-label="status" id="-1030934319%2FFunctions%2F-1466511717" data-filterable-set=":accept/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":accept/release" data-filterable-set=":accept/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="status.html"><span><span>status</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1030934319%2FFunctions%2F-1466511717"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":accept/release"><div class="symbol monospace"><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="status.html"><span class="token function">status</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">paymentToken<span class="token operator">: </span><span data-unresolved-link="kotlin/String///PointingToDeclaration/">String</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../com.tapaya.accept.domain.data/-preauth-status/index.html">PreauthStatus</a></div><div class="brief "><p class="paragraph">Returns the current status of the preauthorization identified by <a href="status.html">paymentToken</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
